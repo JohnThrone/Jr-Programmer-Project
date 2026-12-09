@@ -10,12 +10,12 @@ using UnityEditor;
 public class MenuUIHandler : MonoBehaviour
 {
     public ColorPicker ColorPicker;
-    
+
     private void Start()
     {
         ColorPicker.Init();
         ColorPicker.onColorChanged += NewColorSelected;
-        
+
         //when the menu load we set the color picker to the right color
         ColorPicker.SelectColor(MainManager.Instance.TeamColor);
     }
@@ -24,12 +24,12 @@ public class MenuUIHandler : MonoBehaviour
     {
         SceneManager.LoadScene(1);
     }
-    
+
     public void Exit()
     {
         //save the team color before exiting
         MainManager.Instance.SaveColor();
-        
+
 #if UNITY_EDITOR
         //Don't forget since this use editor code, need to add "using UnityEditor" at the top and wrap it between #if
         EditorApplication.ExitPlaymode();
